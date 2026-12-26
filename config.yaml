@@ -1,0 +1,37 @@
+# Settings used in the paper, kept in one place for reference. The scripts carry the same values as defaults.
+
+paths:
+  project_root: /absolute/path/to/project          # set FLOODHAZARDFM_ROOT to this folder
+  static_layers: /path/to/TX_features              # 30 m rasters and H3 level 10 tables of the static layers
+  alphaearth: /path/to/AlphaEarth                  # local cache of the AlphaEarth annual embeddings
+  buildings: /path/to/buildings                    # building table with matched claims (private)
+
+grid:
+  h3_level: 10
+  tile_level: 5                                    # map tiles for pretraining batches and spatial hold-outs
+
+hazard_simulation:
+  cell_size_m: 60
+  return_periods: [10, 100, 500]
+  pluvial: {rainfall: NOAA Atlas 14 24 h, runoff: NRCS curve number, drain_capacity: 5-year storm in developed cells}
+  fluvial: {flows: NWM v3.0 retrospective 1980-2022, distribution: GEV by L-moments, channel_capacity: 2-year flow}
+
+encoder:
+  inputs: 11
+  layers: 4
+  width: 128
+  mask_fraction: 0.35
+  epochs: 200
+  tiles_per_batch: 32
+  learning_rate: 1.0e-3
+  seeds: [0, 1, 2]
+  main_label_set: src/tx_pubhaz5.npz               # arm A3: pluvial + fluvial simulations
+  control: A0                                      # masked inputs only
+
+heads:
+  model: xgboost
+  depth_target: log1p
+  extent_threshold_ft: 0.5
+  tuning_budget: 10                                # configurations per model and region, tasks 1 and 2
+  task3: {max_depth: 8, learning_rate: 0.05, max_trees: 2000}
+  task4: {max_depth: 8, learning_rate: 0.1, trees: 400, folds: 5}

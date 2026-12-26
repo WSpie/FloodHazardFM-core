@@ -1,0 +1,32 @@
+# data, labels, encoder weights and results stay on lab storage
+src/
+img/
+diag/
+logs/
+ext_data/
+ext_labels_smoke/
+ext_baselines/
+*.parquet
+*.pkl
+*.pt
+*.ckpt
+*.ubj
+*.npy
+*.npz
+*.csv
+*.json
+*.geojson
+*.gpkg
+*.tif
+*.log
+*.pdf
+
+# notebooks are working copies of the scripts
+*.ipynb
+.ipynb_checkpoints/
+
+# environments, caches and local settings
+.env
+.cache/
+.claude/
+__pycache__/
